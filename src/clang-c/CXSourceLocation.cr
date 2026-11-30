@@ -11,6 +11,7 @@ lib LibC
   end
   fun clang_getNullLocation() : CXSourceLocation
   fun clang_equalLocations(CXSourceLocation, CXSourceLocation) : UInt
+  fun clang_isBeforeInTranslationUnit(CXSourceLocation, CXSourceLocation) : UInt
   fun clang_Location_isInSystemHeader(CXSourceLocation) : Int
   fun clang_Location_isFromMainFile(CXSourceLocation) : Int
   fun clang_getNullRange() : CXSourceRange

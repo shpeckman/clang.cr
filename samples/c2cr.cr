@@ -78,6 +78,10 @@ parser = C2CR::Parser.new(
   remove_enum_suffix: remove_enum_suffix,
 )
 
+if parser.errors?
+  abort "fatal : #{header} has errors, no bindings generated."
+end
+
 puts "lib LibC"
 parser.parse
 puts "end"

@@ -38,7 +38,8 @@ module Clang
   end
 
   private def self.default_include_directories(program, args, cflags)
-    Process.run(program, args, shell: true, error: io = IO::Memory.new)
+    # LC_ALL=C: the "#include <...>" marker below is localized otherwise.
+    Process.run(program, args, shell: true, env: {"LC_ALL" => "C"}, error: io = IO::Memory.new)
 
     includes = [] of String
     found_include = false

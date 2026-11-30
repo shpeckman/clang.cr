@@ -269,7 +269,7 @@ lib LibC
     LambdaExpr = 144
     ObjCBoolLiteralExpr = 145
     ObjCSelfExpr = 146
-    OMPArraySectionExpr = 147
+    ArraySectionExpr = 147
     ObjCAvailabilityCheckExpr = 148
     FixedPointLiteral = 149
     OMPArrayShapingExpr = 150
@@ -278,7 +278,8 @@ lib LibC
     ConceptSpecializationExpr = 153
     RequiresExpr = 154
     CXXParenListInitExpr = 155
-    LastExpr = 155
+    PackIndexingExpr = 156
+    LastExpr = 156
     FirstStmt = 200
     UnexposedStmt = 200
     LabelStmt = 201
@@ -388,7 +389,22 @@ lib LibC
     OMPParallelMaskedTaskLoopSimdDirective = 304
     OMPErrorDirective = 305
     OMPScopeDirective = 306
-    LastStmt = 306
+    OMPReverseDirective = 307
+    OMPInterchangeDirective = 308
+    OMPAssumeDirective = 309
+    OpenACCComputeConstruct = 320
+    OpenACCLoopConstruct = 321
+    OpenACCCombinedConstruct = 322
+    OpenACCDataConstruct = 323
+    OpenACCEnterDataConstruct = 324
+    OpenACCExitDataConstruct = 325
+    OpenACCHostDataConstruct = 326
+    OpenACCWaitConstruct = 327
+    OpenACCInitConstruct = 328
+    OpenACCShutdownConstruct = 329
+    OpenACCSetConstruct = 330
+    OpenACCUpdateConstruct = 331
+    LastStmt = 331
     TranslationUnit = 350
     FirstAttr = 400
     UnexposedAttr = 400
@@ -656,6 +672,8 @@ lib LibC
     ExtVector = 176
     Atomic = 177
     BTFTagAttributed = 178
+    HLSLResource = 179
+    HLSLAttributedResource = 180
   end
   enum CXCallingConv : UInt
     Default = 0
@@ -679,6 +697,8 @@ lib LibC
     SwiftAsync = 17
     AArch64SVEPCS = 18
     M68kRTD = 19
+    PreserveNone = 20
+    RISCVVectorCall = 21
     Invalid = 100
     Unexposed = 200
   end
@@ -785,6 +805,7 @@ lib LibC
   fun clang_Type_getTemplateArgumentAsType(CXType, UInt) : CXType
   fun clang_Type_getCXXRefQualifier(CXType) : CXRefQualifierKind
   fun clang_isVirtualBase(CXCursor) : UInt
+  fun clang_getOffsetOfBase(CXCursor, CXCursor) : LongLong
   enum CX_CXXAccessSpecifier : UInt
     InvalidAccessSpecifier = 0
     Public = 1
@@ -802,6 +823,45 @@ lib LibC
     Auto = 6
     Register = 7
   end
+  enum CX_BinaryOperatorKind : UInt
+    Invalid = 0
+    PtrMemD = 1
+    PtrMemI = 2
+    Mul = 3
+    Div = 4
+    Rem = 5
+    Add = 6
+    Sub = 7
+    Shl = 8
+    Shr = 9
+    Cmp = 10
+    LT = 11
+    GT = 12
+    LE = 13
+    GE = 14
+    EQ = 15
+    NE = 16
+    And = 17
+    Xor = 18
+    Or = 19
+    LAnd = 20
+    LOr = 21
+    Assign = 22
+    MulAssign = 23
+    DivAssign = 24
+    RemAssign = 25
+    AddAssign = 26
+    SubAssign = 27
+    ShlAssign = 28
+    ShrAssign = 29
+    AndAssign = 30
+    XorAssign = 31
+    OrAssign = 32
+    Comma = 33
+    LAST = 33
+  end
+  fun clang_Cursor_getBinaryOpcode(CXCursor) : CX_BinaryOperatorKind
+  fun clang_Cursor_getBinaryOpcodeStr(CX_BinaryOperatorKind) : CXString
   fun clang_Cursor_getStorageClass(CXCursor) : CX_StorageClass
   fun clang_getNumOverloadedDecls(CXCursor) : UInt
   fun clang_getOverloadedDecl(CXCursor, UInt) : CXCursor
@@ -860,6 +920,7 @@ lib LibC
   fun clang_getCursorPrintingPolicy(CXCursor) : CXPrintingPolicy
   fun clang_PrintingPolicy_dispose(CXPrintingPolicy) : Void
   fun clang_getCursorPrettyPrinted(CXCursor, CXPrintingPolicy) : CXString
+  fun clang_getTypePrettyPrinted(CXType, CXPrintingPolicy) : CXString
   fun clang_getCursorDisplayName(CXCursor) : CXString
   fun clang_getCursorReferenced(CXCursor) : CXCursor
   fun clang_getCursorDefinition(CXCursor) : CXCursor
@@ -1323,6 +1384,7 @@ lib LibC
   fun clang_indexLoc_getCXSourceLocation(CXIdxLoc) : CXSourceLocation
   alias CXFieldVisitor = (CXCursor, CXClientData) -> CXVisitorResult
   fun clang_Type_visitFields(CXType, CXFieldVisitor, CXClientData) : UInt
+  fun clang_visitCXXBaseClasses(CXType, CXFieldVisitor, CXClientData) : UInt
   enum CXBinaryOperatorKind : UInt
     Invalid = 0
     PtrMemD = 1

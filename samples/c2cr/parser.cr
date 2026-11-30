@@ -37,6 +37,16 @@ module C2CR
       @translation_unit = Clang::TranslationUnit.from_source(index, files, args, options)
     end
 
+    # Returns true if parsing the header reported an error or fatal diagnostic.
+    def errors?
+      LibC.clang_getNumDiagnostics(translation_unit).times.any? do |i|
+        diagnostic = LibC.clang_getDiagnostic(translation_unit, i)
+        severity = LibC.clang_getDiagnosticSeverity(diagnostic)
+        LibC.clang_disposeDiagnostic(diagnostic)
+        severity >= LibC::CXDiagnosticSeverity::Error
+      end
+    end
+
     def parse
       translation_unit.cursor.visit_children do |cursor|
         if @process.everything? || cursor.location.file_name.try(&.ends_with?("/#{@header_name}"))

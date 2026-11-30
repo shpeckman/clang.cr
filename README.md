@@ -44,6 +44,12 @@ $ bin/c2cr -I/usr/lib/llvm-5.0/include clang-c/Index.h \
 $ bin/c2cr gtk-2.0/gtk/gtkenums.h --remove-enum-prefix > gtk/enums.cr
 ```
 
+`c2cr` prints no bindings and exits with status 1 when the header fails to
+parse (e.g. a missing include); the diagnostics are printed to stderr.
+
+`make libclang` regenerates `src/clang-c/` from the headers of the LLVM found
+by `llvm-config`; pick another one with `make libclang LLVM_CONFIG=llvm-config-18`.
+
 ## Reference
 
 - [C interface to Clang](http://clang.llvm.org/doxygen/group__CINDEX.html)
